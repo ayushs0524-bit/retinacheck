@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RetinaCheck | Eye screening and health hub</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo"><span class="iris"></span>RetinaCheck</div>
+  <nav>
+    <button data-tab="screen" class="on">Screen</button>
+    <button data-tab="health">Health hub</button>
+    <button data-tab="learn">Learn</button>
+    <button data-tab="quiz">Quiz</button>
+  </nav>
+</header>
+<main>
+<section id="screen" class="tab on">
+  <h1>Catch diabetic eye damage <em>early</em></h1>
+  <p class="sub">Upload a retina (fundus) photo. It is processed on your device and never uploaded.</p>
+  <div id="status" class="pill">Checking for model…</div>
+  <label id="drop">
+    <input id="file" type="file" accept="image/png,image/jpeg" hidden>
+    <strong>Drop a retina photo here</strong><span>or tap to choose</span>
+  </label>
+  <button id="camBtn">Use camera (fundus lens)</button>
+  <div id="camBox" class="card" hidden>
+    <p class="demo">A normal camera cannot see the retina. Use a fundus camera or a phone fundus-lens attachment. Do not shine a torch or laser into anyone's eye.</p>
+    <video id="video" autoplay playsinline muted></video>
+    <p><button id="snap" class="primary">Capture and check</button> <button id="camStop">Close camera</button></p>
+  </div>
+  <button id="sample" class="ghost">Try an illustrated sample</button>
+  <ol id="steps" hidden><li>Photo quality</li><li>Grading</li><li>Heatmap</li></ol>
+  <div id="work" hidden>
+    <div class="card">
+      <div class="stage"><canvas id="photo"></canvas><canvas id="heat"></canvas></div>
+      <label id="slideWrap" hidden>Heatmap strength <input id="slide" type="range" min="0" max="100" value="60"></label>
+    </div>
+    <div class="card" id="result" aria-live="polite"></div>
+  </div>
+</section>
+<section id="health" class="tab">
+  <h1>Health hub</h1>
+  <p class="demo">Emergency (chest pain, trouble breathing, stroke signs, heavy bleeding): call 112. This is general information for adults, not a diagnosis or prescription. Ask a doctor before taking medicine, especially if pregnant or already on treatment.</p>
+  <div id="chips" class="chips"></div>
+  <div id="matches"></div>
+  <form id="bmiForm" class="card">
+    <h3>BMI check (adults)</h3>
+    <input id="ht" type="number" min="100" max="230" required placeholder="Height (cm)">
+    <input id="wt" type="number" min="30" max="250" required placeholder="Weight (kg)">
+    <button class="primary">Calculate</button>
+    <p id="bmiOut" aria-live="polite"></p>
+  </form>
+</section>
+<section id="learn" class="tab">
+  <h1>The five grades</h1>
+  <p class="sub">Slide to see how the disease progresses.</p>
+  <input id="grade" type="range" min="0" max="4" value="0" aria-label="Grade">
+  <div class="card" id="gradeInfo"></div>
+</section>
+<section id="quiz" class="tab">
+  <h1>Eye health quiz</h1>
+  <div class="card" id="q"></div>
+</section>
+</main>
+<footer>Screening aid prototype. Not a medical diagnosis.</footer>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="app.js"></script>
+<script src="health.js"></script>
+</body>
+</html>
